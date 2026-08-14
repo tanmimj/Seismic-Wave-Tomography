@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seismic Ops — Real-Time Seismic Velocity Tomography & Structural Analysis</title>
+  <meta name="description" content="Seismic Wave Tomography Command Center. Real-time mantle velocity perturbation models, wave propagation mechanics, global seismic catalog, and 3D inversion station.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2'><path d='M2 12h3l3-8 4 16 3-8h7'/></svg>">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Mobile Header Bar (for small screens) -->
+    <header class="mobile-navbar" id="mobileNavbar">
+      <button class="btn-mobile-menu" id="btnMobileMenu" aria-label="Open Navigation Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="radar-pulse"></span>
+        <span>SEISMIC OPS</span>
+      </div>
+      <button class="btn-mobile-new btn-trigger-new-analysis" id="btnMobileNewAnalysis">
+        + New
+      </button>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ==========================================================================
+         SIDEBAR NAVIGATION
+         ========================================================================== -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-top">
+        <div class="brand-header">
+          <h1 class="brand-title">
+            <span class="radar-pulse"></span>
+            SEISMIC OPS
+          </h1>
+          <div class="brand-subtitle">Station Active: 4,821</div>
+        </div>
+
+        <button class="btn-new-analysis" id="btnSidebarNewAnalysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          + New Analysis
+        </button>
+
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item active" data-view="home" id="navHome">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Home</span>
+            </li>
+
+            <li class="nav-item" data-view="workbench" id="navWorkbench">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 18h8"></path>
+                <path d="M3 22h18"></path>
+                <path d="M14 22a7 7 0 1 0 0-14h-1"></path>
+                <path d="M9 14h2"></path>
+                <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path>
+                <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path>
+              </svg>
+              <span>Workbench</span>
+            </li>
+
+            <li class="nav-item" data-view="catalog" id="navCatalog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+              </svg>
+              <span>Catalog</span>
+            </li>
+
+            <li class="nav-item" data-view="layers" id="navLayers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Layers</span>
+            </li>
+
+            <li class="nav-item" data-view="analytics" id="navAnalytics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Analytics</span>
+            </li>
+
+            <li class="nav-item" data-view="learn" id="navLearn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span>Learn</span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="observatory-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        </div>
+        <div class="observatory-info">
+          <span class="observatory-name">SOC COMMAND</span>
+          <span class="observatory-id">IRIS / GSN NODE 04</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MAIN VIEWPORT
+         ========================================================================== -->
+    <main class="main-content">
+
+      <!-- ==========================================================================
+           VIEW 1: HOME (screen copy 2.png)
+           ========================================================================== -->
+      <section class="view-section active" id="view-home">
+        <div class="home-topbar">
+          <div class="home-topbar-left">
+            <div class="home-brand-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M2 12h3l3-8 4 16 3-8h7"></path>
+              </svg>
+            </div>
+            <span class="home-topbar-title">Tomography Command Center</span>
+          </div>
+          <a class="home-topbar-link" data-nav-target="layers">Layers</a>
+        </div>
+
+        <div class="home-hero">
+          <div class="system-online-badge">
+            <span class="pulse-dot"></span>
+            SYSTEM ONLINE &bull; GLOBAL ARRAY ACTIVE
+          </div>
+
+          <h2 class="home-hero-title">
+            Peer Beneath the Mantle: Real-Time<br>Seismic Velocity Tomography
+          </h2>
+
+          <p class="home-hero-subtitle">
+            Explore Earth's interior with high-precision P/S-wave data and volumetric slicing.
+          </p>
+
+          <button class="btn-hero-cta" id="btnEnterCommandCenter">
+            ENTER TOMOGRAPHY COMMAND CENTER &rarr;
+          </button>
+
+          <!-- Investigation Depth Slider Box -->
+          <div class="depth-investigation-box">
+            <div class="depth-investigation-header">
+              <span class="depth-investigation-label">DEPTH OF INVESTIGATION</span>
+              <span class="depth-investigation-value" id="homeDepthValue">2890 km</span>
+            </div>
+
+            <div class="depth-slider-track-wrap">
+              <input type="range" id="homeDepthSlider" min="0" max="6371" value="2890" step="10">
+              <div class="depth-slider-ticks">
+                <span>| Crust (0km)</span>
+                <span style="color: var(--cyan-primary);">| CMB (2890km)</span>
+                <span>| Core (6371km)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capabilities Cards Section -->
+        <div class="home-capabilities-section">
+          <div class="home-section-header">CORE CAPABILITIES</div>
+          
+          <div class="capabilities-grid">
+            
+            <!-- Card 1: P-Wave vs S-Wave Propagation -->
+            <div class="capability-card">
+              <div>
+                <div class="capability-top">
+                  <div class="capability-icon-badge coral">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M2 12h3l3-8 4 16 3-8h7"></path>
+                    </svg>
+                  </div>
+                  <span class="capability-phase-tag">Phase 01</span>
+                </div>
+                <h3 class="capability-title">P-Wave vs S-Wave Propagation</h3>
+                <p class="capability-desc">
+                  Differentiate primary compressional waves from secondary shear waves to map mantle rheology and core-mantle boundary structures.
+                </p>
+              </div>
+
+              <div class="capability-visual-preview" id="homeWaveVisualizer">
+                <!-- Canvas rendered via home.js -->
+              </div>
+            </div>
+
+            <!-- Card 2: Velocity Perturbation Mapping (Featured Center) -->
+            <div class="capability-card card-featured">
+              <div>
+                <div class="capability-top">
+                  <div class="capability-icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                      <line x1="8" y1="2" x2="8" y2="18"></line>
+                      <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                  </div>
+                  <div class="legend-group">
+                    <span><span class="legend-dot cyan"></span>+dV</span>
+                    <span><span class="legend-dot coral"></span>-dV</span>
+                  </div>
+                </div>
+                <h3 class="capability-title">Velocity Perturbation Mapping</h3>
+                <p class="capability-desc">
+                  Identify thermal plumes and subducting slabs by rendering high (cyan) and low (hot orange) velocity anomalies against standard PREM models in three-dimensional space.
+                </p>
+              </div>
+
+              <div class="capability-visual-preview" style="height: 160px;">
+                <img src="assets/earth_tomography.jpg" alt="Velocity Perturbation 3D Globe" />
+              </div>
+            </div>
+
+            <!-- Card 3: Real-Time Raypath Tracing -->
+            <div class="capability-card">
+              <div>
+                <div class="capability-top">
+                  <div class="capability-icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    </svg>
+                  </div>
+                  <div class="legend-group">
+                    <span style="color: var(--cyan-primary);"><span class="legend-dot cyan"></span>Live</span>
+                  </div>
+                </div>
+                <h3 class="capability-title">Real-Time Raypath Tracing</h3>
+                <p class="capability-desc">
+                  Visualize seismic energy trajectories from source hypocenters to global receiver arrays, accounting for refraction across internal boundaries.
+                </p>
+              </div>
+
+              <div class="capability-visual-preview" id="homeRaypathMini">
+                <!-- Canvas rendered via home.js -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 2: WORKBENCH (screen copy 5.png)
+           ========================================================================== -->
+      <section class="view-section" id="view-workbench">
+        <div class="workbench-top-bar">
+          <div class="breadcrumb-trail" id="workbenchBreadcrumbs">
+            GLOBAL &gt; <span>PACIFIC_PLATE</span> &gt; <span class="crumb-active">SLICE_4A_LAU</span>
+          </div>
+
+          <div class="workbench-actions">
+            <button class="btn-secondary" id="btnWbParams">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              Parameters
+            </button>
+
+            <button class="btn-secondary" id="btnWbExport">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <div class="workbench-main-grid">
+          <!-- Left Vertical Depth Slider -->
+          <div class="vertical-depth-slider-widget">
+            <span class="vertical-slider-label">DEPTH (KM)</span>
+            <span class="vertical-slider-val">0</span>
+            <div class="vertical-slider-track" id="workbenchVerticalTrack">
+              <div class="vertical-slider-thumb" id="workbenchVerticalThumb"></div>
+            </div>
+            <span class="vertical-slider-val">6371</span>
+          </div>
+
+          <!-- Central Tomography Viewport -->
+          <div class="tomography-viewport-card">
+            <div class="viewport-header">
+              <div class="viewport-title-group">
+                <h2 class="viewport-title">LAU BASIN TOMOGRAPHY</h2>
+                <div class="viewport-coords" id="workbenchCoords">VS_MODEL_2024.V2 | LAT: -15.2 TO -22.4</div>
+              </div>
+
+              <div class="viewport-tools">
+                <button class="btn-tool-icon" id="btnWbZoomIn" title="Zoom In">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                </button>
+                <button class="btn-tool-icon" id="btnWbZoomOut" title="Zoom Out">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                </button>
+                <button class="btn-tool-icon" id="btnWbReset" title="Reset View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="tomography-canvas-container">
+              <canvas id="workbenchCanvas"></canvas>
+              
+              <div class="tomography-legend-overlay">
+                <span><span class="legend-dot cyan"></span>dVs &gt; 0 (Fast)</span>
+                <span><span class="legend-dot red"></span>dVs &lt; 0 (Slow)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Regional Breakdown -->
+          <div class="regional-breakdown-card">
+            <div class="card-title">REGIONAL BREAKDOWN</div>
+
+            <div class="breakdown-item" id="breakdownPlume">
+              <div class="breakdown-item-header">
+                <span class="breakdown-item-name">LAU_BASIN_PLUME</span>
+                <span class="breakdown-item-icon" style="color: var(--coral-hot);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 18l-9.5-9.5-5 5L1 6"></path>
+                    <polyline points="17 18 23 18 23 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="breakdown-metric-bar">
+                <div class="breakdown-metric-fill coral"></div>
+              </div>
+              <div class="breakdown-stats-row">
+                <span>D: 250-410km</span>
+                <span class="breakdown-metric-badge coral">-3.2% dVs</span>
+                <span>CONF: 94%</span>
+              </div>
+            </div>
+
+            <div class="breakdown-item" id="breakdownSlab">
+              <div class="breakdown-item-header">
+                <span class="breakdown-item-name">SUBDUCTING_SLAB_PAC</span>
+                <span class="breakdown-item-icon" style="color: var(--cyan-primary);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 6l-9.5 9.5-5-5L1 18"></path>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="breakdown-metric-bar">
+                <div class="breakdown-metric-fill cyan"></div>
+              </div>
+              <div class="breakdown-stats-row">
+                <span>D: 100-660km</span>
+                <span class="breakdown-metric-badge cyan">+4.1% dVs</span>
+                <span>CONF: 98%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Velocity Profiles Section -->
+        <div class="velocity-profiles-card">
+          <div class="velocity-profiles-header">
+            <span class="card-title">VELOCITY PROFILES (KM/S) VS DEPTH</span>
+            <div class="legend-group">
+              <span style="color: var(--cyan-primary);"><span class="legend-dot cyan"></span>Reference (AK135)</span>
+              <span style="color: var(--coral-hot);"><span class="legend-dot red"></span>Observed</span>
+            </div>
+          </div>
+
+          <div class="velocity-canvas-wrap">
+            <canvas id="velocityProfileCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 3: CATALOG (screen copy.png)
+           ========================================================================== -->
+      <section class="view-section" id="view-catalog">
+        <div class="view-header with-controls">
+          <div>
+            <h2 class="view-title">Global Seismic Event Catalog</h2>
+            <div class="view-subtitle">Real-time tomography and focal mechanism analysis database.</div>
+          </div>
+
+          <div class="catalog-filters-bar">
+            <div class="catalog-filter-item">
+              <label class="catalog-filter-label">Magnitude (Mw)</label>
+              <select class="custom-select" id="catalogMagFilter" style="width: 140px;">
+                <option value="all">All Magnitudes</option>
+                <option value="m7">M &ge; 7.0 (Major)</option>
+                <option value="m6">M 6.0 - 6.9 (Strong)</option>
+                <option value="m5">M 5.0 - 5.9 (Moderate)</option>
+              </select>
+            </div>
+
+            <div class="catalog-filter-item">
+              <label class="catalog-filter-label">Depth (km)</label>
+              <select class="custom-select" id="catalogDepthFilter" style="width: 140px;">
+                <option value="all">Any Depth</option>
+                <option value="shallow">Shallow (0-70 km)</option>
+                <option value="intermediate">Intermediate (70-300 km)</option>
+                <option value="deep">Deep Focus (&gt;300 km)</option>
+              </select>
+            </div>
+
+            <button class="btn-secondary" id="btnApplyCatalogFilters" style="padding: 9px 16px;">
+              Apply Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-cards-grid" id="catalogCardsGrid">
+          <!-- Populated dynamically by catalog.js -->
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 4: LAYERS (screen copy 3.png)
+           ========================================================================== -->
+      <section class="view-section" id="view-layers">
+        <div class="view-header with-controls">
+          <div>
+            <h2 class="view-title">STRUCTURAL ANALYSIS LAB</h2>
+            <div class="view-subtitle">LAYER DECOMPOSITION &amp; PHASE TRANSITIONS [Z: -6371km]</div>
+          </div>
+
+          <div class="legend-group">
+            <span style="color: var(--cyan-primary);"><span class="legend-dot cyan"></span>P-WAVE Vp</span>
+            <span style="color: var(--amber-warm);"><span class="legend-dot yellow"></span>S-WAVE Vs</span>
+          </div>
+        </div>
+
+        <div class="layers-lab-grid">
+          <!-- Left Column: Mineral Decomposition & Acoustic Metrics -->
+          <div class="layers-left-col">
+            <div class="card-panel">
+              <div class="card-title">MINERAL DECOMPOSITION</div>
+              <div id="mineralDecompositionList" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                <!-- Populated dynamically via layers.js -->
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-title">ACOUSTIC METRICS</div>
+              <table class="acoustic-table">
+                <thead>
+                  <tr>
+                    <th>LAYER</th>
+                    <th>Z (km)</th>
+                    <th>IMP (Rayl)</th>
+                  </tr>
+                </thead>
+                <tbody id="acousticTableBody">
+                  <!-- Populated dynamically via layers.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Concentric Earth Shells Interactive Geometry -->
+          <div class="layers-visual-card">
+            <div class="earth-layers-canvas-wrap">
+              <canvas id="earthLayersCanvas"></canvas>
+
+              <div class="layer-tooltip-floating" id="layerTooltip">
+                <div class="tooltip-layer-title" id="tooltipLayerName">TRANSITION ZONE</div>
+                <div class="tooltip-row">
+                  <span>DEPTH:</span>
+                  <span class="val" id="tooltipLayerDepth">410-660 km</span>
+                </div>
+                <div class="tooltip-row cyan">
+                  <span>Vp:</span>
+                  <span class="val" id="tooltipLayerVp">10.7 km/s</span>
+                </div>
+                <div class="tooltip-row yellow">
+                  <span>Vs:</span>
+                  <span class="val" id="tooltipLayerVs">6.0 km/s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 5: ANALYTICS (screen.png)
+           ========================================================================== -->
+      <section class="view-section" id="view-analytics">
+        <div class="view-header">
+          <h2 class="view-title">Seismic Data Analytics &amp; Inversion Station</h2>
+          <div class="view-subtitle">Mantle Velocity Perturbation Models</div>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- Col 1: Ingestion & Inversion Params -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card-panel">
+              <div class="card-header">
+                <span class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  DATA INGESTION
+                </span>
+              </div>
+
+              <div class="file-dropzone" id="waveformDropzone">
+                <input type="file" id="waveformFileInput" style="display: none;" accept=".sac,.mseed,.miniseed,.dat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <div class="dropzone-text">
+                  Drop waveform files here<br>
+                  <span>(.sac, .mseed)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-header">
+                <span class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                  </svg>
+                  INVERSION PARAMS
+                </span>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row">
+                  <span>REF 1D MODEL</span>
+                </label>
+                <select class="custom-select" id="analyticsModelSelect">
+                  <option>PREM (Dziewonski &amp; Anderson)</option>
+                  <option>AK135 (Kennett, Engdahl &amp; Buland)</option>
+                  <option>IASP91 (Kennett &amp; Engdahl)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>SPHERICAL HARMONIC (Lmax)</span>
+                  <span class="control-value" id="analyticsLmaxVal">24</span>
+                </div>
+                <input type="range" id="analyticsLmaxSlider" min="4" max="40" value="24">
+                <div class="depth-slider-ticks">
+                  <span>4</span>
+                  <span>40</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>DAMPING FACTOR (&eta;)</span>
+                  <span class="control-value" id="analyticsDampingVal">0.05</span>
+                </div>
+                <input type="range" id="analyticsDampingSlider" min="0.01" max="0.50" step="0.01" value="0.05">
+              </div>
+
+              <button class="btn-action-primary" id="btnRunInversion">
+                RUN INVERSION
+              </button>
+            </div>
+          </div>
+
+          <!-- Col 2: Equatorial Slice & Misfits -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card-panel">
+              <div class="card-header">
+                <span class="card-title">ANALYTICS: INVERSION &amp; EXPORT CENTER</span>
+                <div class="legend-group">
+                  <span><span class="legend-dot red"></span>-dVs</span>
+                  <span><span class="legend-dot cyan"></span>+dVs</span>
+                </div>
+              </div>
+
+              <div class="control-label-row" style="margin-bottom: 8px;">
+                <span>EQUATORIAL SLICE DEPTH: 2800 KM</span>
+              </div>
+
+              <div class="equatorial-slice-container">
+                <canvas id="equatorialCanvas"></canvas>
+                
+                <div class="slice-tools-overlay">
+                  <span style="font-weight: 700; color: #fff;">KM</span>
+                  <span class="slice-tool-item active">&bull; Velocity Anomaly</span>
+                  <span class="slice-tool-item">&bull; Temperature</span>
+                  <span class="slice-tool-item">&bull; Density</span>
+                  <span style="margin-top: 4px; color: #fff;">FILTERS</span>
+                  <span>Depth: 660km - 2890km</span>
+                  <span style="margin-top: 4px; color: #fff;">SCALE</span>
+                  <span>-5.0% to +5.0% dVs</span>
+                </div>
+              </div>
+
+              <div class="inversion-metrics-subcard">
+                <div class="stat-box">
+                  <span class="stat-label">RMS Misfit</span>
+                  <span class="stat-val" id="statRmsMisfit" style="color: var(--cyan-primary);">1.24s</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Variance Red</span>
+                  <span class="stat-val" id="statVarianceRed" style="color: var(--green-optimal);">82%</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Raypaths</span>
+                  <span class="stat-val">148,920</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Velocity Anomaly Distribution Bar Chart -->
+          <div class="card-panel">
+            <div class="card-header">
+              <span class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                VELOCITY ANOMALY DISTRIBUTION
+              </span>
+            </div>
+
+            <div class="histogram-chart-wrap">
+              <canvas id="histogramCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Export Publication Banner -->
+        <div class="publication-export-card">
+          <div class="card-header" style="margin-bottom: 12px;">
+            <span class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              PUBLICATION EXPORT
+            </span>
+          </div>
+
+          <div class="export-tiles-grid">
+            <div class="export-file-tile">
+              <div class="file-tile-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <text x="7" y="17" font-size="6" fill="currentColor">PDF</text>
+                </svg>
+              </div>
+              <div class="file-tile-info">
+                <span class="file-tile-name">Fig1_Global_Mantle.pdf</span>
+                <span class="file-tile-meta">2.4 MB &bull; High Res Print</span>
+              </div>
+            </div>
+
+            <div class="export-file-tile">
+              <div class="file-tile-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                </svg>
+              </div>
+              <div class="file-tile-info">
+                <span class="file-tile-name">Model_Grid_Data.tiff</span>
+                <span class="file-tile-meta">14.1 MB &bull; GeoTIFF</span>
+              </div>
+            </div>
+
+            <div class="export-file-tile">
+              <div class="file-tile-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <line x1="9" y1="3" x2="9" y2="21"></line>
+                  <line x1="15" y1="3" x2="15" y2="21"></line>
+                </svg>
+              </div>
+              <div class="file-tile-info">
+                <span class="file-tile-name">Residuals_Out.csv</span>
+                <span class="file-tile-meta">850 KB &bull; Data Table</span>
+              </div>
+            </div>
+
+            <div class="export-actions-group">
+              <button class="btn-secondary" id="btnPreviewReport">
+                PREVIEW REPORT
+              </button>
+              <button class="btn-action-primary" id="btnExportAll" style="width: auto; padding: 8px 18px;">
+                &darr; EXPORT ALL
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 6: LEARN (screen copy 4.png)
+           ========================================================================== -->
+      <section class="view-section" id="view-learn">
+        <div class="view-header">
+          <h2 class="view-title">Wave Propagation Lab</h2>
+          <div class="view-subtitle">Interactive simulator for seismic wave mechanics, refraction analysis, and historical geophysics discoveries.</div>
+        </div>
+
+        <div class="learn-main-grid">
+          <!-- Col 1: Snell Calculator & Progress Badges -->
+          <div class="learn-left-col">
+            <div class="card-panel">
+              <div class="card-header">
+                <span class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="16" y1="14" x2="16" y2="18"></line>
+                    <path d="M16 10h.01"></path>
+                    <path d="M12 10h.01"></path>
+                    <path d="M8 10h.01"></path>
+                    <path d="M12 14h.01"></path>
+                    <path d="M8 14h.01"></path>
+                    <path d="M12 18h.01"></path>
+                    <path d="M8 18h.01"></path>
+                  </svg>
+                  SNELL'S LAW CALCULATOR
+                </span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>Velocity Layer 1 (V1)</span>
+                  <span class="control-value" id="snellV1Val">5.5 km/s</span>
+                </div>
+                <input type="range" id="snellV1Slider" min="3.0" max="8.0" step="0.1" value="5.5">
+                <div class="depth-slider-ticks">
+                  <span>3.0 km/s</span>
+                  <span>8.0 km/s</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>Velocity Layer 2 (V2)</span>
+                  <span class="control-value" id="snellV2Val" style="color: var(--coral-hot);">8.1 km/s</span>
+                </div>
+                <input type="range" id="snellV2Slider" class="range-coral" min="3.0" max="14.0" step="0.1" value="8.1">
+                <div class="depth-slider-ticks">
+                  <span>3.0 km/s</span>
+                  <span>14.0 km/s</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label-row">
+                  <span>Incident Angle (&theta;1)</span>
+                </label>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <input type="number" id="snellTheta1Input" class="custom-input" value="30" min="0" max="90">
+                  <span style="font-family: var(--font-mono); color: var(--text-secondary);">deg</span>
+                </div>
+              </div>
+
+              <div class="snell-result-box">
+                <span class="snell-result-label">REFRACTED ANGLE (&theta;2)</span>
+                <span class="snell-result-value" id="snellResultVal">47.2&deg;</span>
+              </div>
+            </div>
+
+            <!-- Progress Badges Card -->
+            <div class="card-panel">
+              <div class="card-header">
+                <span class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                  </svg>
+                  MODULE PROGRESS
+                </span>
+              </div>
+
+              <div class="control-label-row">
+                <span>Lab Completion</span>
+                <span style="color: var(--cyan-primary); font-family: var(--font-mono); font-weight: 700;">65%</span>
+              </div>
+
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill"></div>
+              </div>
+
+              <div class="badges-row">
+                <div class="badge-item unlocked" title="Unlocked: Explored Oldham's 1906 Core Seismogram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                  </svg>
+                  <span class="badge-item-name">OLDHAM MEDAL</span>
+                </div>
+
+                <div class="badge-item" title="Master Snell's Law Refraction Across CMB">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"></path>
+                    <path d="M12 6a6 6 0 0 1 6 6c0 3.31-2.69 6-6 6"></path>
+                  </svg>
+                  <span class="badge-item-name">REFRACTION PRO</span>
+                </div>
+
+                <div class="badge-item" title="Discover Lehmann Inner Core Reflections">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span class="badge-item-name">CORE MASTER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Simulator & Tutorial Banner -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="raypath-simulator-card">
+              <div class="card-header">
+                <span class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  RAYPATH &amp; REFRACTION SIMULATOR
+                </span>
+
+                <div class="legend-group">
+                  <span id="togglePWave" style="cursor: pointer;"><span class="legend-dot coral"></span>P-Wave</span>
+                  <span id="toggleSWave" style="cursor: pointer;"><span class="legend-dot yellow"></span>S-Wave</span>
+                </div>
+              </div>
+
+              <div class="simulator-canvas-wrap">
+                <canvas id="raypathCanvas"></canvas>
+
+                <div class="simulator-hud-overlay">
+                  Depth: 120km<br>
+                  Event Mag: 6.2 Mw
+                </div>
+
+                <div class="simulator-controls-overlay">
+                  <button class="btn-tool-icon" id="btnRaypathPlay" title="Play/Pause">
+                    &#9646;&#9646;
+                  </button>
+                  <button class="btn-tool-icon" id="btnRaypathReset" title="Reset">
+                    &#8635;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Richard Oldham Discovery Banner Card -->
+            <div class="oldham-discovery-banner">
+              <div class="oldham-media-thumb">
+                <img src="assets/oldham_discovery.jpg" alt="Richard Oldham Seismology Lab 1906" />
+                <span class="thumb-tag-badge">INTERACTIVE TUTORIAL</span>
+              </div>
+
+              <div class="oldham-banner-content">
+                <h3 class="oldham-banner-title">How Richard Oldham Discovered Earth's Core</h3>
+                <p class="oldham-banner-desc">
+                  Explore the pivotal 1906 study of seismic wave arrival times that first identified the distinct shadow zone, proving the existence of a dense central core.
+                </p>
+                <button class="btn-link-action" id="btnBeginOldhamModule">
+                  BEGIN MODULE &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         GLOBAL FOOTER STATUS BAR
+         ========================================================================== -->
+    <footer class="global-footer">
+      <div class="footer-left">
+        <span>&copy; 2024 SEISMOLOGICAL OBSERVATORY COMMAND CENTER</span>
+      </div>
+      <div class="footer-right">
+        <div class="footer-telemetry-item">
+          <span>Global Activity:</span>
+          <span style="color: #ffffff;">4.2 Mw</span>
+        </div>
+        <div class="footer-telemetry-item">
+          <span>Station Count:</span>
+          <span style="color: #ffffff;" id="telemetryStationCount">12,402</span>
+        </div>
+        <div class="footer-telemetry-item">
+          <span class="status-indicator optimal"></span>
+          <span style="color: var(--cyan-primary);">System Status: Optimal</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODALS
+         ========================================================================== -->
+    <!-- Modal: New Analysis -->
+    <div class="modal-backdrop" id="modalNewAnalysis">
+      <div class="modal-window">
+        <div class="modal-header">
+          <span class="modal-title">Initialize New Seismic Tomography Inversion</span>
+          <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="control-group">
+            <label class="control-label-row"><span>Target Seismic Region</span></label>
+            <select class="custom-select" id="newAnalysisRegionSelect">
+              <option value="tonga">Tonga Trench Subduction (SW Pacific, Z: 640km)</option>
+              <option value="mid-atlantic">Mid-Atlantic Ridge (Spreading Axis, Z: 10km)</option>
+              <option value="honshu">Honshu Deep Focus (Japan Trench, Z: 420km)</option>
+              <option value="chile">Chilean Megathrust (Nazca Subduction, Z: 35km)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label-row"><span>Inversion Model &amp; Dataset</span></label>
+            <select class="custom-select">
+              <option>Global Mantle Tomography V2.4 (2024)</option>
+              <option>PREM Spherical Harmonic Waveform Inversion</option>
+              <option>USGS NEIC Real-Time Array Feed</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label-row"><span>Resolution Grid</span></label>
+            <select class="custom-select">
+              <option>0.5&deg; High Resolution (Ray Tracing + Full Waveform)</option>
+              <option>1.0&deg; Standard Regional Grid</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary btn-close-modal">Cancel</button>
+          <button class="btn-action-primary" style="width: auto; padding: 8px 20px;" onclick="App.navigateTo('workbench'); document.getElementById('modalNewAnalysis').classList.remove('open');">
+            Launch Inversion Workbench
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Parameters -->
+    <div class="modal-backdrop" id="modalParameters">
+      <div class="modal-window">
+        <div class="modal-header">
+          <span class="modal-title">Tomographic Slicing &amp; Inversion Parameters</span>
+          <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Mantle Viscosity Contrast</span>
+              <span class="control-value">1.4 &times; 10&sup2;&sup1; Pa&middot;s</span>
+            </div>
+            <input type="range" min="1" max="10" value="5">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Velocity Perturbation Scale Range</span>
+              <span class="control-value">&plusmn;5.0% dVs</span>
+            </div>
+            <input type="range" min="1" max="10" value="5">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Anelastic Attenuation (Q-Factor)</span>
+              <span class="control-value">Q = 312</span>
+            </div>
+            <input type="range" min="100" max="600" value="312">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-action-primary" style="width: auto; padding: 8px 20px;" class="btn-close-modal" onclick="document.getElementById('modalParameters').classList.remove('open');">
+            Apply Parameters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Publication Report Preview -->
+    <div class="modal-backdrop" id="modalReportPreview">
+      <div class="modal-window" style="max-width: 700px;">
+        <div class="modal-header">
+          <span class="modal-title">Geophysical Publication Report Preview</span>
+          <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body" style="font-family: var(--font-sans); color: var(--text-primary);">
+          <div style="padding: 16px; background: #070e17; border: 1px solid var(--border-subtle); border-radius: 4px; margin-bottom: 16px;">
+            <h3 style="color: #fff; font-size: 16px; margin-bottom: 6px;">Mantle Velocity Perturbation &amp; Subduction Slab Geometry: Model V2024</h3>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--cyan-primary); margin-bottom: 12px;">Seismological Observatory Command Center &bull; SOC-REP-2024-884</div>
+            <p style="font-size: 12px; line-height: 1.6; color: #8ea3bf;">
+              Spherical harmonic inversion of 148,920 P and S wave raypaths reveals prominent high-velocity downwellings (+4.1% dVs) penetrating across the 660 km discontinuity beneath the Tonga-Kermadec arc into the lower mantle, balanced by thermal plume buoyancy (-3.2% dVs) in the central Lau back-arc basin.
+            </p>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: var(--font-mono); font-size: 11px;">
+            <div style="background: #08121f; padding: 10px; border-radius: 4px; border: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">Misfit Variance:</span> <strong style="color: #fff;">82% Reduction</strong>
+            </div>
+            <div style="background: #08121f; padding: 10px; border-radius: 4px; border: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">Reference 1D:</span> <strong style="color: #fff;">PREM (Dziewonski)</strong>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary btn-close-modal">Close</button>
+          <button class="btn-action-primary" style="width: auto; padding: 8px 20px;" onclick="window.print();">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Richard Oldham Discovery Tutorial -->
+    <div class="modal-backdrop" id="modalOldhamTutorial">
+      <div class="modal-window" style="max-width: 680px;">
+        <div class="modal-header">
+          <span class="modal-title">1906: Richard Oldham's Discovery of Earth's Core</span>
+          <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <img src="assets/oldham_discovery.jpg" style="width: 140px; height: 90px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-subtle);" />
+              <div>
+                <strong style="color: #fff; font-size: 14px;">The 1906 Milne Seismograph Records</strong>
+                <p style="font-size: 12px; color: #8ea3bf; margin-top: 4px;">
+                  By analyzing arrival times of the 1897 Assam earthquake across global observatories, Oldham noticed direct P and S waves disappeared between 104&deg; and 140&deg; from the epicenter.
+                </p>
+              </div>
+            </div>
+
+            <div style="background: #070e17; border: 1px solid var(--border-default); border-radius: 4px; padding: 14px; font-family: var(--font-mono); font-size: 11px;">
+              <div style="color: var(--cyan-primary); font-weight: 700; margin-bottom: 6px;">THE CORE SHADOW ZONE PHENOMENON</div>
+              <p style="color: #cbd8e8; line-height: 1.5;">
+                When seismic rays hit the Core-Mantle Boundary (CMB at 2,890 km depth), the drastic reduction in P-wave velocity causes severe inward refraction (Snell's Law), casting a "Shadow Zone" on Earth's surface where no direct P-waves arrive. Shear S-waves cannot penetrate the liquid outer core at all (Vs = 0).
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-action-primary" style="width: auto; padding: 8px 20px;" class="btn-close-modal" onclick="document.getElementById('modalOldhamTutorial').classList.remove('open');">
+            Complete Tutorial Module
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/workbench.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/learn.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
