@@ -1,0 +1,21 @@
+{
+  "name": "seismic-wave-tomography",
+  "version": "1.0.0",
+  "description": "Seismic Wave Tomography & Structural Analysis Lab — Real-time mantle velocity perturbation models and geophysics simulation station.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "start": "python3 -m http.server 3000",
+    "build": "echo 'Static build ready'"
+  },
+  "keywords": [
+    "seismology",
+    "tomography",
+    "geophysics",
+    "earthquake",
+    "mantle-convection",
+    "interactive-simulation"
+  ],
+  "author": "Shuvo",
+  "license": "MIT"
+}
